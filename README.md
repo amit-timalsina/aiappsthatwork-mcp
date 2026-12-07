@@ -58,6 +58,16 @@ Every tool is read-only and has a title.
 
 Every answer includes a link to a page on aiappsthatwork.com that shows the same result.
 
+## What does one clip worth posting cost?
+
+Try asking your coding agent this question.
+
+> Use `real_cost_per_result`. Suppose I generate 100 clips a month at $0.06 each, and I’d post 25 of them without editing. What did each keeper cost me?
+
+You spent $6 for 25 keepers, or **$0.24 per clip you’d post**. The other 75 clips used $4.50 of the budget. [Try your own numbers in the free calculator](https://aiappsthatwork.com/tools/real-cost-per-ai-result/result?s=custom~0.06~Clip+candidate&worked=25&rpm=100).
+
+Aayush measured that pass rate while building Klippr with the paid starter. He reviewed podcast clips blind and kept 17 of 30 in the first round and 14 of 15 in the third. [See the clips and Aayush’s review notes](https://aiappsthatwork.com/case-studies/klippr).
+
 ## Example prompts
 
 1. "What does Claude Fable 5.2 cost per million tokens, and when was that price last checked?"
