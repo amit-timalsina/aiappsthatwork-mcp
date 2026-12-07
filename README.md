@@ -68,6 +68,8 @@ You spent $6 for 25 keepers, or **$0.24 per clip you’d post**. The other 75 cl
 
 Aayush measured that pass rate while building Klippr with the paid starter. He reviewed podcast clips blind and kept 17 of 30 in the first round and 14 of 15 in the third. [See the clips and Aayush’s review notes](https://aiappsthatwork.com/case-studies/klippr?utm_source=github&utm_medium=referral&utm_campaign=mcp_readme&utm_content=klippr).
 
+For your own app, the [Next.js starter](https://aiappsthatwork.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=mcp_readme&utm_content=paid_starter) lets your coding agent record what each attempt costs and test fixes against earlier passes and failures. You decide what counts as a keeper. The founding price is **$149 USD once** for the first 50 builders.
+
 ## Example prompts
 
 1. "What does Claude Fable 5.2 cost per million tokens, and when was that price last checked?"
