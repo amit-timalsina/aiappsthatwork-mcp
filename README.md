@@ -1,8 +1,8 @@
 <p align="center"><img src="assets/logo-400.png" width="96" height="96" alt="AI Apps That Work logo"></p>
 
-# AI Apps That Work: free MCP server for people building AI apps
+# AI Apps That Work MCP tools for Claude Code and Codex
 
-Your coding agent can look up what your AI features really cost and what to change: real cost per AI result, current LLM prices, model switch costs, model shutdown dates, A/B test sample sizes and LLM-judge checks.
+Use your coding agent to estimate what a usable AI result costs, compare model prices and plan tests before changing a paid AI feature.
 
 - **Server URL:** `https://aiappsthatwork.com/mcp` (Streamable HTTP)
 - **Free, read-only, no sign-up and no API key**
@@ -23,6 +23,15 @@ claude mcp add --transport http ai-apps-that-work https://aiappsthatwork.com/mcp
 
 Add `--scope user` to have it in every project. Or copy [`.mcp.json`](.mcp.json) into your project.
 
+**Codex**
+
+```sh
+codex mcp add ai-apps-that-work --url https://aiappsthatwork.com/mcp
+codex mcp list
+```
+
+Check that `ai-apps-that-work` appears in the list, then try the cost example below. For setup help, see the [Codex MCP docs](https://learn.chatgpt.com/docs/extend/mcp?surface=cli).
+
 **Cursor:** add this to `~/.cursor/mcp.json` (every project) or `.cursor/mcp.json` (one project). The same file is in [`.cursor/mcp.json`](.cursor/mcp.json).
 
 ```json
@@ -37,7 +46,7 @@ Add `--scope user` to have it in every project. Or copy [`.mcp.json`](.mcp.json)
 
 **Claude on the web and desktop:** add a custom connector with the URL `https://aiappsthatwork.com/mcp` and leave the advanced settings empty.
 
-**ChatGPT:** in developer mode, create an app with the URL `https://aiappsthatwork.com/mcp` and no authentication.
+**ChatGPT:** [connect an existing MCP server](https://learn.chatgpt.com/docs/extend/mcp) at `https://aiappsthatwork.com/mcp` with no authentication. Availability depends on your workspace.
 
 **Any other MCP client:** use the URL above with the Streamable HTTP transport and no authentication.
 
@@ -60,15 +69,15 @@ Every answer includes a link to a page on aiappsthatwork.com that shows the same
 
 ## What does one clip worth posting cost?
 
-Try asking your coding agent this question.
+After connecting, paste this example into Claude Code or Codex.
 
-> Use `real_cost_per_result`. Suppose I generate 100 clips a month at $0.06 each, and I’d post 25 of them without editing. What did each keeper cost me?
+> Call `real_cost_per_result` with one custom step at $0.06, 100 requests per month and 25% working first time. Show the AI bill, cost per clip worth posting, cost of clips I would discard and the result link. If the tool is unavailable, tell me.
 
-You spent $6 for 25 keepers, or **$0.24 per clip you’d post**. The other 75 clips used $4.50 of the budget. [Try your own numbers in the free calculator](https://aiappsthatwork.com/tools/real-cost-per-ai-result/result?s=custom~0.06~Clip+candidate&worked=25&rpm=100&utm_source=github&utm_medium=referral&utm_campaign=mcp_readme&utm_content=clip_cost).
+In this example, the AI bill is $6 for 100 attempts, or **$0.24 per clip worth posting**. The 75 discarded clips account for $4.50. [Try your own numbers in the free calculator](https://aiappsthatwork.com/tools/real-cost-per-ai-result/result?s=custom~0.06~Clip+candidate&worked=25&rpm=100&utm_source=github&utm_medium=referral&utm_campaign=mcp_readme&utm_content=clip_cost).
 
-Aayush measured that pass rate while building Klippr with the paid starter. He reviewed podcast clips blind and kept 17 of 30 in the first round and 14 of 15 in the third. [See the clips and Aayush’s review notes](https://aiappsthatwork.com/case-studies/klippr?utm_source=github&utm_medium=referral&utm_campaign=mcp_readme&utm_content=klippr).
+In his own Klippr experiments, Aayush Shrestha reviewed real podcast clips and marked 17 of 30 ready to post in the first round and 14 of 15 in the third. [See the clips and Aayush’s review notes](https://aiappsthatwork.com/case-studies/klippr?utm_source=github&utm_medium=referral&utm_campaign=mcp_readme&utm_content=klippr).
 
-For your own app, the [Next.js starter](https://aiappsthatwork.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=mcp_readme&utm_content=paid_starter) lets your coding agent record what each attempt costs and test fixes against earlier passes and failures. You decide what counts as a keeper. The founding price is **$149 USD once** for the first 50 builders.
+[Try a free output review](https://aiappsthatwork.com/try?utm_source=github&utm_medium=referral&utm_campaign=mcp_readme&utm_content=output_review). Compare two AI drafts and take the example back to your agent as an offline test. The [paid Next.js starter](https://aiappsthatwork.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=mcp_readme&utm_content=paid_starter) records what each attempt costs and lets you test fixes against earlier passes and failures.
 
 ## Example prompts
 
@@ -82,9 +91,10 @@ For your own app, the [Next.js starter](https://aiappsthatwork.com/pricing?utm_s
 ## Data and limits
 
 - Prices for text models are re-checked daily against OpenRouter and LiteLLM. Each price carries the date it was checked and the date it last changed.
-- Inputs are computed in memory and thrown away. Nothing you send is stored.
+- Use sample data. A result link can contain inputs, so leave out secrets and customer details before running a tool or sharing its link.
+- The server computes the result without saving the input in our database.
 - For each call the server records the kind of agent, the client's name and version as it reports them, the tool name, success or failure, and duration. Never your address, your inputs or the answer, and no id that links your calls. See https://aiappsthatwork.com/privacy.
-- Each address can make 120 calls a minute.
+- The API and MCP server share a limit of 120 calls a minute per IP address.
 
 ## Other ways in
 
